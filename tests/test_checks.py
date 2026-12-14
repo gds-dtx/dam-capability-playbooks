@@ -1165,7 +1165,7 @@ class Vaccination(unittest.TestCase):
         fn(d)
         f.write_text(h[:i] + json.dumps(d).replace('</', '<\\/') + h[j:], encoding='utf-8')
 
-    AP_REUSE = 'https://cyberdudeuk.github.io/dcat-ap-uk/reuse.html'
+    AP_REUSE = 'https://gds-dtx.github.io/dcat-ap-uk/reuse.html'
 
     def test_c35_d051_register_page_dropped_silently(self):
         def br(d):
@@ -1173,7 +1173,7 @@ class Vaccination(unittest.TestCase):
         self._data(br)
         self.fails('c35_estate_compass')
 
-    AP_QUANTUM = 'https://cyberdudeuk.github.io/dcat-ap-uk/quantum.html'
+    AP_QUANTUM = 'https://gds-dtx.github.io/dcat-ap-uk/quantum.html'
 
     @staticmethod
     def _gone(d, url):
@@ -1275,7 +1275,7 @@ class Vaccination(unittest.TestCase):
     def test_c35_register_page_missing_from_directory(self):
         f = self.s / 'compass' / 'index.html'
         t = f.read_text(encoding='utf-8')
-        f.write_text(t.replace('https://cyberdudeuk.github.io/dcat-ap-uk/quantum.html', 'https://cyberdudeuk.github.io/dcat-ap-uk/quantum-gone.html'), encoding='utf-8')
+        f.write_text(t.replace('https://gds-dtx.github.io/dcat-ap-uk/quantum.html', 'https://gds-dtx.github.io/dcat-ap-uk/quantum-gone.html'), encoding='utf-8')
         self.fails('c35_estate_compass')
 
     def test_c35_compass_without_menu(self):
