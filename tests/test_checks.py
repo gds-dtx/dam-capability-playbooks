@@ -1046,6 +1046,17 @@ class Vaccination(unittest.TestCase):
         (self.s / 'llms-full.txt').unlink()
         self.fails('c55_ai_guides_use_hub_addresses')
 
+    # Defect D-085: links to the old addresses of standards that moved to gds-dtx
+    def test_c56_old_mem_address(self):
+        f = self.s / 'index.html'
+        f.write_text(f.read_text(encoding='utf-8') + '<a href="https://co-cddo.github.io/ukgov-metadata-exchange-model/">x</a>', encoding='utf-8')
+        self.fails('c56_moved_standards_addresses')
+
+    def test_c56_old_dcat_ap_uk_address(self):
+        f = self.s / 'index.html'
+        f.write_text(f.read_text(encoding='utf-8') + '<a href="https://cyberdudeuk.github.io/dcat-ap-uk/">x</a>', encoding='utf-8')
+        self.fails('c56_moved_standards_addresses')
+
     # Defect D-064: a step's columns overflowed a 320 px screen (C-52)
     def test_c52_uncapped_grid_minimum(self):
         edit(self.s / 'assets' / 'style.css', 'minmax(min(15rem,100%),1fr)', 'minmax(15rem,1fr)')
