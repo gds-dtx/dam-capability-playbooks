@@ -137,7 +137,7 @@ sources:
   title: UK Cross-Government Metadata Exchange Model (xGov MEM)
   publisher: co-cddo on GitHub
   type: Standard
-  url: https://co-cddo.github.io/ukgov-metadata-exchange-model/
+  url: https://gds-dtx.github.io/ukgov-metadata-exchange-model/
   dates: Repository read 5 November 2026
   prov: V
   caps: [cat]
@@ -1426,8 +1426,8 @@ modules:
   - {id: a1, type: Read, text: "Read the FAIR Guiding Principles paper (Wilkinson and others, 2016) and note what each letter asks of metadata.", link: "https://doi.org/10.1038/sdata.2016.18"}
   - {id: a2, type: Read, text: "Read the metadata properties this portal asks for, and the proposals to the Metadata Exchange Model.", link: cataloguing.html#metadata}
   - {id: a3, type: Do, text: "For one record, add permitted AI uses, sensitive fields, provenance and version, as the AI-ready supplement lists.", link: sectors.html#t-cat-SUP-AI}
-  - {id: a4, type: Read, text: "Read the AI-ready metadata page of the proposed DCAT-AP-UK profile. It is proposed, not endorsed.", link: "https://cyberdudeuk.github.io/dcat-ap-uk/ai-ready.html"}
-  - {id: a5, type: Do, text: "Build your first record with the DCAT-AP-UK tutorial, then compare it with the endorsed xGov MEM.", link: "https://cyberdudeuk.github.io/dcat-ap-uk/tutorials.html"}
+  - {id: a4, type: Read, text: "Read the AI-ready metadata page of the proposed DCAT-AP-UK profile. It is proposed, not endorsed.", link: "https://gds-dtx.github.io/dcat-ap-uk/ai-ready.html"}
+  - {id: a5, type: Do, text: "Build your first record with the DCAT-AP-UK tutorial, then compare it with the endorsed xGov MEM.", link: "https://gds-dtx.github.io/dcat-ap-uk/tutorials.html"}
   check:
   - {q: "What do the letters FAIR stand for?", options: ["Findable, accessible, interoperable, reusable", "Fair, accurate, inclusive, responsible", "Federated, auditable, indexed, recorded"], answer: 0, why: "The FAIR Guiding Principles (Wilkinson and others, 2016) are findability, accessibility, interoperability and reusability, for people and for machines."}
   - {q: "Why does the AI-ready supplement ask for a version on the record?", options: [To set the price, So a training set can be reconstructed exactly, Because DCAT forbids records without one], answer: 1, why: "The supplement asks for dcat:version so a training set can be reconstructed exactly."}
@@ -1462,7 +1462,7 @@ modules:
   - {id: a2, type: Do, text: "Open this portal's knowledge graph, then download the same vocabulary as Turtle from the open data page.", link: knowledge.html#graph-tab}
   - {id: a3, type: Read, text: "Read how an assistant reads a catalogue through an open protocol, and this portal's own reference MCP server.", link: reuse.html#mcp}
   - {id: a4, type: Read, text: "Read what the NDL PubSec MCP server does: search data.gov.uk, describe a data set and validate a record against the xGov MEM. It is an alpha prototype.", link: "https://cyberdudeuk.github.io/ndl-pubsec-mcp/"}
-  - {id: a5, type: Read, text: "Browse the knowledge graph and thesaurus of the proposed DCAT-AP-UK profile.", link: "https://cyberdudeuk.github.io/dcat-ap-uk/knowledge.html"}
+  - {id: a5, type: Read, text: "Browse the knowledge graph and thesaurus of the proposed DCAT-AP-UK profile.", link: "https://gds-dtx.github.io/dcat-ap-uk/knowledge.html"}
   - {id: a6, type: Reflect, text: "Which of your catalogue's fields would an assistant need to answer 'can I use this for training?' without guessing?"}
   check:
   - {q: "What are the three parts of an RDF triple?", options: ["Subject, predicate and object", "Table, row and column", "Key, value and type"], answer: 0, why: "The RDF 1.1 Primer describes every statement as a triple of subject, predicate and object."}
@@ -1570,8 +1570,8 @@ pathways:
     answer: "The pathway adds no new guidance of its own. It reuses the GDS guidelines, the existing AI-ready supplement and sister projects, labels each one's status, and keeps the checks of understanding to facts you can trace. If a sister project moves or closes, the weekly health run reports the broken link."
   resources:
   - {name: Making government datasets ready for AI, by: GDS, url: "https://www.gov.uk/government/publications/making-government-datasets-ready-for-ai", status: Published guidance}
-  - {name: UK Cross-Government Metadata Exchange Model (xGov MEM), by: Data Standards Authority, url: "https://co-cddo.github.io/ukgov-metadata-exchange-model/", status: Endorsed for implementation}
-  - {name: DCAT Application Profile for the UK (DCAT-AP-UK), by: Sister project, url: "https://cyberdudeuk.github.io/dcat-ap-uk/", status: "Proposed, not endorsed"}
+  - {name: UK Cross-Government Metadata Exchange Model (xGov MEM), by: Data Standards Authority, url: "https://gds-dtx.github.io/ukgov-metadata-exchange-model/", status: Endorsed for implementation}
+  - {name: DCAT Application Profile for the UK (DCAT-AP-UK), by: Sister project, url: "https://gds-dtx.github.io/dcat-ap-uk/", status: "Proposed, not endorsed"}
   - {name: NDL PubSec MCP, by: Sister project, url: "https://cyberdudeuk.github.io/ndl-pubsec-mcp/", status: Alpha prototype}
   - {name: Public Sector Data Quality Commons, by: Community project, url: "https://cyberdudeuk.github.io/dq-commons/", status: Community project}
   - {name: GitHub Repos Asset Catalogue, by: Sister project, url: "https://cyberdudeuk.github.io/github-repos-asset-catalogue/", status: Working tool}
