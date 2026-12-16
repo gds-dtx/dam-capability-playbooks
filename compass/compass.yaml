@@ -112,7 +112,7 @@ portals:
   name: DCAT Application Profile for the UK
   short: DCAT-AP-UK
   data_as_of: '2026-11-06'
-  url: https://cyberdudeuk.github.io/dcat-ap-uk/
+  url: https://gds-dtx.github.io/dcat-ap-uk/
   question: How do we describe it so others can find it?
   purpose: A proposed UK application profile of DCAT 3, aligned with DCAT-AP 3.0.1, that evolves the UK Cross-Government Metadata Exchange Model (xGov MEM) and resolves its backlog.
   mission: Every catalogue describes UK public sector data the same way, so it can be found, judged and shared across catalogues and the National Data Library.
