@@ -1916,7 +1916,7 @@ def c53_tool_homes(site, repo, pages):
     if not m:
         return ['quality.html: the Tools section was not found']
     intro, errs = m.group(1), []
-    homes = {'assets.publishing.service.gov.uk': 'GOV.UK', 'www.gov.uk': 'GOV.UK', 'cyberdudeuk.github.io/dam-policy-explorer': 'DAM Policy Explorer',
+    homes = {'assets.publishing.service.gov.uk': 'GOV.UK', 'www.gov.uk': 'GOV.UK', 'gds-dtx.github.io/dam-policy-explorer': 'DAM Policy Explorer',
              'cyberdudeuk.github.io/dq-commons': 'Data Quality Commons'}
     for h in _re.findall(r'href="([^"]+)"', m.group(2)):
         home = next((v for k, v in homes.items() if k in h), None)
@@ -1967,7 +1967,9 @@ def c55_ai_guides_use_hub_addresses(site, repo, pages):
 def c56_moved_standards_addresses(site, repo, pages):
     """Rule (defect D-085): the xGov MEM and DCAT-AP-UK moved to gds-dtx, and GitHub does not redirect Pages sites after
     a move, so links to their old addresses return 404 to anything that does not run JavaScript."""
-    retired = ('co-cddo.github.io/ukgov-metadata-exchange-model', 'cyberdudeuk.github.io/dcat-ap-uk')
+    # D-086: the GitHub Repos Asset Catalogue and the DAM Policy Explorer moved to gds-dtx too
+    retired = ('co-cddo.github.io/ukgov-metadata-exchange-model', 'cyberdudeuk.github.io/dcat-ap-uk',
+               'cyberdudeuk.github.io/github-repos-asset-catalogue', 'cyberdudeuk.github.io/dam-policy-explorer')
     errs = []
     for f in sorted(site.rglob('*.html')):
         t = f.read_text(encoding='utf-8')
