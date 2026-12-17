@@ -1057,6 +1057,17 @@ class Vaccination(unittest.TestCase):
         f.write_text(f.read_text(encoding='utf-8') + '<a href="https://cyberdudeuk.github.io/dcat-ap-uk/">x</a>', encoding='utf-8')
         self.fails('c56_moved_standards_addresses')
 
+    # Defect D-086: links to the old addresses of the Repos Asset Catalogue and the DAM Policy Explorer
+    def test_c56_old_repos_catalogue_address(self):
+        f = self.s / 'index.html'
+        f.write_text(f.read_text(encoding='utf-8') + '<a href="https://cyberdudeuk.github.io/github-repos-asset-catalogue/">x</a>', encoding='utf-8')
+        self.fails('c56_moved_standards_addresses')
+
+    def test_c56_old_explorer_address(self):
+        f = self.s / 'index.html'
+        f.write_text(f.read_text(encoding='utf-8') + '<a href="https://cyberdudeuk.github.io/dam-policy-explorer/dqap.html">x</a>', encoding='utf-8')
+        self.fails('c56_moved_standards_addresses')
+
     # Defect D-064: a step's columns overflowed a 320 px screen (C-52)
     def test_c52_uncapped_grid_minimum(self):
         edit(self.s / 'assets' / 'style.css', 'minmax(min(15rem,100%),1fr)', 'minmax(15rem,1fr)')

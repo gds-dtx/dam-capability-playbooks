@@ -81,7 +81,7 @@ portals:
   name: GitHub Repos Asset Catalogue
   short: Repos Asset Catalogue
   data_as_of: '2026-11-13'
-  url: https://cyberdudeuk.github.io/github-repos-asset-catalogue/
+  url: https://gds-dtx.github.io/github-repos-asset-catalogue/
   question: What already exists?
   purpose: Every UK public sector code project on GitHub in one place, explained in plain English. Before you build it, look for it.
   mission: Find work that already exists, see what any public body publishes, and decide whether you can reuse it.
