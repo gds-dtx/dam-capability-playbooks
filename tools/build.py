@@ -73,7 +73,8 @@ def load(path):
         cut += split_values(atext, areas_f.name)
         d['area_guide'] = yaml.safe_load(atext)
     # Version 1.16.0: capability playbooks with the leader and learning routes, and the procurement requirements and templates
-    for fname, key in (('capability-playbooks.yaml', 'cap_guide'), ('procurement.yaml', 'procurement')):
+    # D-088: what to do after identification, and working with suppliers
+    for fname, key in (('capability-playbooks.yaml', 'cap_guide'), ('procurement.yaml', 'procurement'), ('after-identification.yaml', 'after')):
         f2 = path.parent / fname
         if f2.exists():
             t2 = f2.read_text(encoding='utf-8')
@@ -984,7 +985,7 @@ ROLE_ICONS = {'CDO': 'building-2', 'COO': 'clipboard-list', 'BRD': 'gavel', 'OWN
 CAP_ICONS = {'gov': 'shield-check', 'cat': 'library-big', 'dq': 'gauge'}
 LEVELS = {'Foundation': 'award', 'Practitioner': 'graduation-cap', 'Advanced': 'milestone'}
 PAGE_LEVEL = {**{k: 'Foundation' for k in ('index', 'dam', 'personas', 'leading', 'learning', 'guide', 'inclusion', 'research', 'involve', 'test', 'contact', 'site-map', 'about', 'whats-new', 'accessibility')},
-              **{k: 'Practitioner' for k in ('areas', 'capabilities', 'governance', 'cataloguing', 'quality', 'together', 'sectors', 'change', 'perspectives', 'community', 'library', 'knowledge', 'professions', 'data', 'bodies', 'status', 'notices')},
+              **{k: 'Practitioner' for k in ('areas', 'capabilities', 'lifecycle', 'handoffs', 'standards', 'governance', 'cataloguing', 'quality', 'together', 'sectors', 'change', 'perspectives', 'community', 'library', 'knowledge', 'professions', 'data', 'bodies', 'status', 'notices')},
               **{k: 'Advanced' for k in ('capability-model', 'tooling', 'reuse', 'design')}}
 LEVEL_TEXT = {'Foundation': 'For anyone: no data management background needed.', 'Practitioner': 'For people who do data governance, cataloguing or quality work.',
               'Advanced': 'For specialists: detailed models, standards and technical reuse.'}
@@ -1134,6 +1135,7 @@ NAV = [
     ('index', 'Home', 'house'), ('dam', 'The policy', 'landmark'), ('governance', 'Governance', 'shield-check'),
     ('cataloguing', 'Cataloguing', 'library-big'), ('quality', 'Quality', 'gauge'), ('sectors', 'Sectors', 'layers'), ('together', 'Joined up', 'workflow'),
     ('change', 'Delivery and change', 'construction'), ('capabilities', 'Capability playbooks', 'book-open'),
+    ('lifecycle', 'After identification', 'route'), ('handoffs', 'Suppliers and handoffs', 'hand-helping'), ('standards', 'Standards by step', 'ruler'),
     ('capability-model', 'Capability model', 'radar'), ('areas', 'Knowledge areas', 'target'), ('perspectives', 'Perspectives', 'eye'), ('community', 'Working together', 'handshake'), ('professions', 'Professions and skills', 'briefcase'), ('tooling', 'Tools and interoperability', 'plug'), ('bodies', 'Boards and networks', 'building-2'),
     ('personas', 'Your role', 'users-round'), ('leading', 'New or leading', 'lightbulb'), ('compass/index', 'Data portals compass', 'compass'),
     ('explorer/index', 'Asset governance explorer', 'library-big'), ('learning', 'Learning', 'graduation-cap'), ('library', 'Library', 'library'),
@@ -1141,17 +1143,20 @@ NAV = [
 ]
 # Grouped menus keep the global bar to about ten top-level destinations (build standard: use hubs before adding more)
 # Version 1.16.0 (C-47): the compass and the explorer are reached from every page, in a group with the route for newcomers
-NAV_GROUPS = {'Playbooks': ['governance', 'cataloguing', 'quality', 'sectors', 'together', 'change', 'capabilities'],
+NAV_GROUPS = {'Playbooks': ['governance', 'cataloguing', 'quality', 'lifecycle', 'sectors', 'together', 'change', 'handoffs', 'capabilities'],
               'Find your way': ['personas', 'leading', 'compass/index', 'explorer/index'],
-              'Frameworks': ['capability-model', 'areas', 'perspectives', 'community', 'professions', 'tooling', 'bodies']}
+              'Frameworks': ['capability-model', 'areas', 'perspectives', 'community', 'professions', 'standards', 'tooling', 'bodies']}
 # Section colour coding (version 1.8): every page carries a section, styled as an accent colour for orientation
 SECTION = {'index': 'home', 'dam': 'policy', 'governance': 'gov', 'cataloguing': 'cat', 'quality': 'dq', 'sectors': 'sectors', 'together': 'together',
-           'change': 'change', 'capabilities': 'change', 'leading': 'roles', 'capability-model': 'model', 'areas': 'model', 'perspectives': 'lens', 'community': 'community', 'professions': 'skills',
+           'change': 'change', 'capabilities': 'change', 'lifecycle': 'cat', 'handoffs': 'change', 'standards': 'model', 'leading': 'roles', 'capability-model': 'model', 'areas': 'model', 'perspectives': 'lens', 'community': 'community', 'professions': 'skills',
            'personas': 'roles', 'learning': 'learning', 'library': 'library', 'knowledge': 'knowledge', 'inclusion': 'inclusion',
            'data': 'data', 'test': 'test', 'guide': 'guide', 'site-map': 'guide', 'reuse': 'reuse', 'tooling': 'tooling', 'research': 'research', 'bodies': 'community', 'involve': 'research'}
 NAV_GROUP_ICONS = {'Playbooks': 'book-open', 'Frameworks': 'grid-3x3', 'Find your way': 'compass'}
 CAP_PAGE = {'gov': 'governance', 'cat': 'cataloguing', 'dq': 'quality'}
 PAGE_DESC = {
+    'lifecycle': 'What to do after you identify a critical data asset: ownership, metadata and sensitivity, exceptions, reporting, and new services under the DAM Policy.',
+    'handoffs': 'Staying accountable for critical data when a supplier does the work: responsibilities, handoffs, a supplier view and service assessment evidence.',
+    'standards': 'The standards, methods and rules that apply at each step of data governance, data cataloguing and data quality work.',
     'together': 'How data governance, data cataloguing and data quality hand off to each other, with one set of roles and one yearly cycle.',
     'personas': 'Routes through the DAM capability playbooks for chief data officers, coordinators, data owners, stewards, catalogue managers and analysts.',
     'learning': 'Short learning modules on the DAM Policy, data governance, cataloguing and data quality, with outcomes, activities and checks.',
@@ -1766,6 +1771,7 @@ class Site:
                  'professions': self.p_professions, 'change': self.p_change, 'perspectives': self.p_lenses, 'community': self.p_community, 'about': self.p_about, 'contact': self.p_contact, 'status': self.p_status,
                  'whats-new': self.p_whats_new, 'design': self.p_design, 'notices': self.p_notices, 'data': self.p_data, 'test': self.p_test,
                  'capabilities': self.p_capabilities, 'leading': self.p_leading,
+                 'lifecycle': lambda: self.p_blocks('lifecycle'), 'handoffs': lambda: self.p_blocks('handoffs'), 'standards': self.p_standards,
                  'accessibility': self.p_accessibility, 'guide': self.p_guide, 'reuse': self.p_reuse, 'tooling': self.p_tooling, 'research': self.p_research, 'bodies': self.p_bodies, 'areas': self.p_areas, 'involve': self.p_involve, '404': self.p_404}
         for k, fn in pages.items():
             self._key = k
@@ -1819,6 +1825,9 @@ class Site:
                 self.add_search(f'{c["short"]} step {st["n"]}: {st["name"]}', f'{c["name"]} step', f'{p}.html#{c["id"]}-{st["id"]}', st['goal'] + ' ' + ' '.join(st['steps']))
             for t in c.get('templates', []):
                 self.add_search(t['name'], f'{c["name"]} template', f'{p}.html#{t["id"]}', ' '.join(t['fields']))
+        for pg in ('lifecycle', 'handoffs'):
+            for x in (x for g in self.d['after'][pg]['groups'] for x in g['sections']):
+                self.add_search(x['title'], self.d['after'][pg]['title'], f'{pg}.html#{x["id"]}', x['intro'])
         for r in self.d['requirements']:
             self.add_search(f'{r["id"]} ({r["strength"]})', 'Policy requirement', f'dam.html#{r["id"]}', r['text'])
         for c in self.d['concepts']:
@@ -3054,6 +3063,54 @@ class Site:
             {'id': 'assessments', 'label': 'Stages, gates and assessments', 'icon': 'clipboard-check', 'count': len(ch['stages']), 'new': True}]},
                   {'label': 'Practices', 'icon': 'list-checks', 'items': [{'id': x['id'], 'label': x['title'], 'icon': x['icon']} for x in ch['items']]}]
         return self.page('change', 'Delivery and change', body, drawer, crumbs=['Playbooks', 'Delivery and change'])
+
+    # -- D-088: after identification, suppliers and handoffs, standards by step ----------------
+    def p_blocks(self, pg):
+        """A page of short sections from content/after-identification.yaml. Section ids are addresses already given to people, so keep them."""
+        P = self.d['after'][pg]
+        secs = [x for g in P['groups'] for x in g['sections']]
+        def cell(c):
+            return f'<a href="{E(c["link"])}">{E(c["text"])}</a>' if isinstance(c, dict) else E(c)
+        def block(x, i, b):
+            if 'table' in b:
+                t = b['table']
+                return table(f't-{x["id"].lower()}-{i}', t['caption'], t['cols'], [[cell(c) for c in r] for r in t['rows']])
+            if 'steps' in b:
+                return f'<ol class="after-steps">{"".join(f"<li>{E(s)}</li>" for s in b["steps"])}</ol>'
+            if 'bullets' in b:
+                return ul(b['bullets'])
+            lk = b.get('link')
+            return f'<div class="notice-box">{icon("info")}<p>{E(b["note"])}{f' <a href="{E(lk["url"])}">{E(lk["text"])}</a>.' if lk else ""}</p></div>'
+        body = self.hero(P['icon'], 'Playbooks', P['title'], E(P['lede']), brief=P['brief'],
+                         meta=[('layers', f'{len(P["groups"])} groups'), ('list-checks', f'{len(secs)} topics')])
+        for g in P['groups']:
+            body += f'<h2 id="{pg[:2]}g-{slug(g["name"])}">{icon(g["icon"])} {E(g["name"])}</h2>'
+            for x in g['sections']:
+                refs = ''.join(f'<li><a href="{E(self.doc_url(r["doc"], r.get("a")))}">{E(self.doc_title(r["doc"]))}</a></li>' for r in x['refs'])
+                body += (f'<section class="after-sec" aria-labelledby="{x["id"]}"><h3 id="{x["id"]}">{icon(x["icon"])} {E(x["title"])}</h3><p>{E(x["intro"])}{prov(x["prov"])}</p>'
+                         + ''.join(block(x, i, b) for i, b in enumerate(x['blocks']))
+                         + (f'<p class="hint">Helps you meet: {self.req_links(x["reqs"])}</p>' if x['reqs'] else '')
+                         + f'<details><summary>Sources for this section</summary><ul>{refs}</ul></details></section>')
+        body += (f'<div class="notice-box">{icon("info")}<p>This page is this portal\'s own synthesis of the sources listed in each section. It is not policy and adds no new requirements. '
+                 f'Where it differs from GOV.UK or your organisation\'s own rules, follow those. If something is wrong or missing, <a href="contact.html">tell us</a>.</p></div>')
+        drawer = [{'label': g['name'], 'icon': g['icon'], 'items': [{'id': x['id'], 'label': x['title'], 'icon': x['icon'], 'new': True} for x in g['sections']]} for g in P['groups']]
+        return self.page(pg, P['title'], body, drawer, crumbs=['Playbooks', P['title']])
+
+    def p_standards(self):
+        P, sm = self.d['after']['standards'], self.d['standards_map']['stages']
+        n = len({r for v in sm.values() for r in v})
+        body = self.hero(P['icon'], 'Frameworks', P['title'], E(P['lede']), brief=P['brief'],
+                         meta=[('footprints', f'{len(sm)} steps'), ('ruler', f'{n} standards and rules')])
+        drawer = []
+        for c in self.d['capabilities']:
+            rows = [[self.stage_ref(f'{c["id"]}.{st["id"]}'), E(st['goal']),
+                     ul([self.rb_link(r) for r in sm[f'{c["id"]}.{st["id"]}']], raw=True)] for st in c['stages']]
+            body += (f'<h2 id="std-{c["id"]}">{icon(CAP_ICONS[c["id"]])} {E(c["name"])}</h2>'
+                     + table(f't-std-{c["id"]}', f'{c["name"]}: standards for each step', ['Step', 'What the step is for', 'Standards, methods and rules'], rows))
+            drawer.append({'id': f'std-{c["id"]}', 'label': c['name'], 'icon': CAP_ICONS[c['id']], 'count': len(rows)})
+        body += ('<p>For why each one matters, see the <a href="dam.html#rulebook">rulebook on the policy page</a>. To use DCAT with a standard for your own subject, see '
+                 '<a href="lifecycle.html#lc-stack">Using DCAT with a subject standard</a>.</p>')
+        return self.page('standards', P['title'], body, [{'label': 'Capabilities', 'icon': 'layers', 'items': drawer}], crumbs=['Frameworks', P['title']])
 
     # -- version 1.5.1: open data and testing ------------------------------------------------
     def datasets(self):
