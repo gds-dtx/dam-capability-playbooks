@@ -69,7 +69,8 @@ h2 svg.i,h3 svg.i,h4 svg.i{color:var(--brand)}
 .gbar .more{position:relative}
 .gbar .more>button{background:none;border:0;font:inherit;font-weight:700;cursor:pointer;color:var(--link)}
 .gbar .more ul{display:none;position:absolute;right:0;top:100%;background:var(--bg);border:1px solid var(--border);flex-direction:column;z-index:30;min-width:14rem;padding:.25rem 0}
-.gbar .more.open ul{display:flex}
+/* D-090: only the More list itself; its groups stay closed until opened */
+.gbar .more.open>ul{display:flex}
 .gbar .more ul a{border-bottom:0}
 
 /* layout */
