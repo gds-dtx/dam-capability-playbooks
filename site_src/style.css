@@ -516,6 +516,8 @@ table th.c-sm,table td.c-sm{min-width:7rem;max-width:14rem}
 table th.c-md,table td.c-md{min-width:13rem}
 table th.c-lg,table td.c-lg{min-width:20rem;width:45%}
 table th.c-xs,table th.c-sm{overflow-wrap:normal;word-break:normal;hyphens:auto}
+/* D-089: 'anywhere' on body let the 1% width squeeze a short column until words split ('Suppli-er'); break-word keeps whole words */
+table td.c-xs{overflow-wrap:break-word}
 tbody tr:nth-child(even)>*{background:color-mix(in srgb,var(--panel) 60%,var(--bg))}
 tbody tr:hover>*{background:color-mix(in srgb,var(--accent-bg) 70%,var(--bg))}
 thead th{border-bottom:3px solid var(--accent)}
