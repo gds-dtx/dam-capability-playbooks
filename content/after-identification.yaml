@@ -1,0 +1,491 @@
+# After identification, and working with suppliers (rebuilt 23 December 2026, D-088).
+# Coordinators and a transformation programme asked for this guidance on 19 November 2026. It was first written in a working
+# copy numbered 1.17.0 to 1.20.0 that never reached this repository, so the pages gave 404 errors. Section ids match the addresses people were given.
+# One renderer (p_blocks in tools/build.py) draws both pages. Block kinds: steps, bullets, table, note.
+lifecycle:
+  key: lifecycle
+  title: After identification
+  icon: route
+  lede: "What to do once you know which data assets are critical: keep them owned, described, reviewed and used, and what to do when that is hard."
+  brief:
+  - "Identifying an asset is the start. The policy also asks for a named owner, catalogue metadata, a quality plan and a yearly review."
+  - "Describing an asset is not the same as sharing its data."
+  - "Questions only the policy team can answer are listed separately, so you can see what is not settled."
+  groups:
+  - name: The stages
+    icon: route
+    sections:
+    - id: lc-stages
+      title: Six stages after identification
+      icon: route
+      prov: O
+      intro: "These stages put the policy's requirements in the order you will meet them. Stages 4 to 6 repeat for as long as you hold the asset."
+      blocks:
+      - table:
+          caption: What happens after an asset is identified
+          cols: [Stage, What you do, It is done when, More help]
+          rows:
+          - ["1. Own", "Name a data owner and a steward. Agree who stands in for them.", "One named person is accountable, and they have accepted the role.", {link: "governance.html#gov-assign", text: "Governance: Assign"}]
+          - ["2. Describe", "Record the metadata in your catalogue, or in your information asset register if you do not have a catalogue yet.", "Another team could understand what the asset is without asking you.", {link: "cataloguing.html#cat-describe", text: "Cataloguing: Describe"}]
+          - ["3. Plan quality", "Write a data quality action plan, or check that your existing process covers the same steps.", "Rules, targets and an owner for each issue are written down.", {link: "quality.html#dq-define", text: "Quality: Define rules and targets"}]
+          - ["4. Report", "Check the entry with the owner, then send it through your department's coordinator.", "The return matches what your catalogue says.", {link: "cataloguing.html#cat-report", text: "Cataloguing: Report to GDS"}]
+          - ["5. Use and improve", "Fix quality problems at source. Act on what users of the data tell you.", "Issues close, and users can see what changed.", {link: "quality.html#dq-improve", text: "Quality: Fix causes at source"}]
+          - ["6. Review or retire", "Review the metadata every 12 months and whenever the asset changes. When it ends, record what replaced it.", "The review date is in the last 12 months, or the asset is marked as retired.", {link: "cataloguing.html#cat-maintain", text: "Cataloguing: Maintain and review"}]
+      reqs: [DAM-R02, DAM-R03, DAM-R04, DAM-R05, DAM-R06]
+      refs: [{doc: SRC-DAM, a: identifying-and-reporting-data-assets}, {doc: SRC-IDC, a: maintaining-your-metadata}]
+    - id: lc-ask
+      title: Questions for the policy team
+      icon: circle-help
+      prov: O
+      intro: "Coordinators raised these questions on 19 November 2026. The published policy does not fully settle them, and this portal cannot decide them. Ask through your department's lead policy coordinator."
+      blocks:
+      - table:
+          caption: What the published policy says so far, and what is still open
+          cols: [Question, What is published, Still open]
+          rows:
+          - ["Will there be separate principles for managing assets, as well as for identifying them?", "The policy sets management requirements: an owner, metadata, a quality plan and a yearly review.", "Whether these will be written as a set of principles."]
+          - ["Will the requirements extend beyond critical data assets?", "The policy covers assets that are critical across government.", "Whether later versions will go further."]
+          - ["What happens to a return, and who will see it?", "GDS plans a service that makes metadata about assets discoverable within government.", "Who can see what, for how long, and when the service starts."]
+          - ["Can a field or a whole record be left out if an owner objects?", "Core metadata is required for assets in scope. SECRET and TOP SECRET assets are out of scope.", "Whether any other exception is allowed, and who agrees it."]
+          - ["How early will new reporting requirements be announced?", "Metadata is reviewed every year.", "A notice period for changes."]
+          - ["Can returns line up with other commissions and move off spreadsheets?", "The policy does not say.", "Plans for reporting straight from catalogues."]
+      reqs: []
+      refs: [{doc: SRC-DAM, a: identifying-and-reporting-data-assets}, {doc: SRC-DAM, a: data-assets-in-scope}]
+  - name: Metadata and sensitivity
+    icon: eye
+    sections:
+    - id: lc-metadata
+      title: Describing an asset is not sharing it
+      icon: eye
+      prov: O
+      intro: "A catalogue record says that data exists, what it is about and who to ask. It does not contain the data or give anyone access to it. The policy does not require you to share data, and does not override data protection or other legal duties."
+      blocks:
+      - bullets:
+        - "Judge two things separately: how sensitive the data is, and how sensitive the description is."
+        - "Sensitive data often has a description that is safe to share within government. Example: 'Case records for service X, held since 2015, contact the owner to discuss access'."
+        - "Sometimes the description is sensitive too, for example if it reveals a capability, a location or an investigation. Then limit who can see the record, and mark it."
+        - "Record the marking of the data and of the record in separate fields, so one is not mistaken for the other."
+      reqs: [DAM-R01, DAM-R13]
+      refs: [{doc: SRC-DAM, a: data-assets-in-scope}, {doc: SRC-MD, a: metadata-you-should-record}, {doc: RB-GSC}]
+    - id: lc-fields
+      title: What to share, limit or keep back
+      icon: lock-keyhole
+      prov: O
+      intro: "Worries about cyber or commercial risk are reasonable. Most are about a few technical details that a catalogue record shared with others does not need. Agree this list with your security team."
+      blocks:
+      - table:
+          caption: A starting point for agreeing which details to share
+          cols: [Detail, Suggested treatment, Why]
+          rows:
+          - ["Title, plain description, organisation, subject, dates covered", "Share within government", "People need these to know the data exists."]
+          - ["Contact point", "Share a team mailbox, not a person's own address", "It keeps working when people move, and avoids sharing personal data."]
+          - ["Access rights, licence, classification", "Share within government", "They show who may use the data and on what terms."]
+          - ["Names of standards the data follows", "Share within government", "They help others judge whether the data will fit with theirs."]
+          - ["Supplier names, contract values and end dates", "Check with your commercial team first", "They may be commercially sensitive before or during a tender."]
+          - ["Known weaknesses, unsupported software", "Keep internal", "They could help an attacker. Record them in your risk register."]
+          - ["Server names, network addresses, connection strings, private service endpoints", "Keep back", "Nobody needs them to discover the data. Give them out when access is approved."]
+          - ["Full table and column listings of a live system", "Keep back, and share a summary or data dictionary", "A full listing can show how a system is built."]
+          - ["Passwords, keys and tokens", "Never record in a catalogue", "Keep them only in an approved secrets store."]
+      - note: "Public API documentation is different. If an API is meant to be public, publish its address in the usual way."
+      reqs: [DAM-R13]
+      refs: [{doc: RB-GSC}, {doc: RB-SBD}, {doc: SRC-MD, a: metadata-you-should-record}]
+    - id: lc-talk
+      title: Answers for teams who are worried
+      icon: message-square-text
+      prov: O
+      intro: "Use these when a team is reluctant to describe an asset. Listen first: the concern may be a real risk that you should record."
+      blocks:
+      - table:
+          caption: Common concerns and answers you can use
+          cols: [What you may hear, What you can say]
+          rows:
+          - ["'If we list it, people will ask for it.'", "They may. The record can say how to ask and what cannot be shared, so you get fewer and better requests."]
+          - ["'It makes us a target.'", "We leave out the details that would help an attacker, and agree that list with security."]
+          - ["'The data is not good enough to show anyone.'", "Say so in the record. Known limits help people use the data safely, and support a case for improving it."]
+          - ["'We already have an information asset register.'", "Good. We will reuse what it holds and add only what is missing."]
+          - ["'Legal have not approved sharing.'", "This is not sharing the data. Any sharing still needs its own legal basis and agreement."]
+      reqs: []
+      refs: [{doc: RB-ICODSA}, {doc: SRC-DAM, a: realising-our-data-ambitions}]
+  - name: Ownership
+    icon: key-round
+    sections:
+    - id: lc-means
+      title: What being accountable means
+      icon: scale
+      prov: O
+      intro: "People may refuse ownership because they think it means more than it does. Share this table before you ask someone to accept the role."
+      blocks:
+      - table:
+          caption: What a data owner is and is not accountable for
+          cols: [A data owner is accountable for, A data owner does not have to]
+          rows:
+          - ["Deciding what the data is for and what it means", "Know every field or how the system works"]
+          - ["Deciding who may use it, within the law", "Handle each access request"]
+          - ["Knowing whether it is good enough, and agreeing what to fix first", "Fix the data personally"]
+          - ["Making sure someone looks after it day to day", "Be the only person involved: stewards and custodians do most of the work"]
+          - ["Handing over properly when they move", "Stay responsible after a successor has accepted the role"]
+      reqs: [DAM-R05, DAM-R10]
+      refs: [{doc: SRC-OWN}]
+    - id: lc-patterns
+      title: Ownership patterns, including small bodies
+      icon: users-round
+      prov: O
+      intro: "The ownership model lets one person hold more than one role in a small team, if that is managed with care. Pick the lightest pattern that still leaves one named person accountable for each asset."
+      blocks:
+      - table:
+          caption: Four ways to arrange ownership
+          cols: [Pattern, Who does what, Suits, Watch for]
+          rows:
+          - ["Senior sponsor with owners", "A director sponsors a group of assets and clears obstacles. Each asset still has its own owner.", "Large departments with many assets", "The sponsor being recorded as owner of everything"]
+          - ["Owner and steward", "An owner decides. A steward runs the work.", "Most organisations", "Stewards making decisions the owner has not agreed"]
+          - ["Combined roles", "One person is both information asset owner and data owner.", "Small arm's length bodies", "Security duties crowding out quality and meaning"]
+          - ["Shared stewardship", "Several small bodies, or a parent department, share a steward. Each body keeps its own owner.", "Groups of small bodies on common systems", "No agreement on whose priorities come first"]
+      - note: "Small body, few assets? Start with three things: one list, one named owner for each asset and one yearly review date."
+      reqs: [DAM-R05, DAM-R09]
+      refs: [{doc: SRC-OWN}, {doc: SRC-IAO}]
+    - id: lc-find
+      title: Finding an owner for an old asset
+      icon: search
+      prov: O
+      intro: "The policy needs a named owner for every critical data asset, but the guidance does not say what to do when nobody knows who that is. Work through these steps in order and stop when you have a name."
+      blocks:
+      - steps:
+        - "Look for a trail: the information asset register, the contract, the budget code, the data protection impact assessment and the system's administrators."
+        - "Ask who would be affected if the data were wrong or unavailable tomorrow. The person who depends on it most is often the right owner."
+        - "Ask who approves changes or access today, even informally."
+        - "If more than one team qualifies, choose the team that creates or first collects the data."
+        - "Name an interim owner for a fixed period, for example three months, so decisions do not wait."
+        - "If nobody accepts, take it to your data governance board with a recommendation. Record the decision."
+        - "If nobody needs the data, consider retiring it, following your retention rules."
+      reqs: [DAM-R05]
+      refs: [{doc: SRC-IDC, a: ownership-and-accountability}, {doc: RB-LEGACY, a: build-a-complete-and-accurate-register-of-your-data-assets}]
+    - id: lc-current
+      title: Keeping ownership up to date
+      icon: calendar-check
+      prov: O
+      intro: "Ownership goes out of date without anyone noticing. Review it every year and whenever roles change."
+      blocks:
+      - bullets:
+        - "Ask each owner to confirm once a year that they still own the asset and that the record is right. Tie this to the yearly metadata review."
+        - "Add data ownership to your leavers and movers process, so a change of job triggers a handover."
+        - "Compare owners with the staff directory every three months. Flag anyone who has left or changed team."
+        - "If an owner does not reply, ask again after two weeks. After four weeks, ask their manager to name a successor."
+        - "Report the share of assets with an owner confirmed in the last 12 months."
+      - note: "The two-week and four-week limits are suggestions. Set your own."
+      reqs: [DAM-R04, DAM-R10]
+      refs: [{doc: SRC-IDC, a: maintaining-your-metadata}, {doc: SRC-OWN}]
+    - id: lc-senior
+      title: Getting senior leaders to accept accountability
+      icon: megaphone
+      prov: O
+      intro: "Talk about decisions, risk and money rather than data terms. Keep the ask short and specific."
+      blocks:
+      - steps:
+        - "Name one asset their service cannot run without, and what happens if it fails or is wrong."
+        - "Say what they already decide about it. They are often acting as owner without the title."
+        - "Show what support they get: a named steward, a yearly review and a route to the board."
+        - "Ask for one decision: accept the role, or name who should hold it."
+        - "Write it down, and add it to their objectives if your organisation does that."
+      reqs: [DAM-R08, DAM-R14]
+      refs: [{doc: SRC-OWN}, {doc: SRC-DAM, a: oversight-and-implementation-of-the-policy}]
+  - name: When it is hard
+    icon: flag
+    sections:
+    - id: lc-ladder
+      title: When an area will not or cannot take part
+      icon: list-ordered
+      prov: O
+      intro: "Work out first whether the area is unwilling or unable. They need different help. Move up a step only when the one before has not worked."
+      blocks:
+      - table:
+          caption: Five steps, from help to escalation
+          cols: [Step, What you do, Who leads]
+          rows:
+          - ["1. Help", "Offer to fill in a first draft with them, using information you already hold.", "Lead policy coordinator"]
+          - ["2. Reduce", "Agree the smallest useful start, such as their three most critical assets.", "Lead policy coordinator"]
+          - ["3. Date it", "Agree a date and record what is in the way in the exceptions log.", "Coordinator and the area's lead"]
+          - ["4. Escalate", "Take it to the data governance board with the risk stated plainly.", "Chief data officer"]
+          - ["5. Draw a line", "The accountable senior official accepts the risk in writing, with a review date. Report the gap openly.", "Chief data officer and the senior official"]
+      - note: "Drawing a line does not remove the policy requirement. It records who accepted the gap, and until when."
+      reqs: [DAM-R03, DAM-R08]
+      refs: [{doc: RB-ORANGE}, {doc: SRC-DAM, a: oversight-and-implementation-of-the-policy}]
+    - id: lc-log
+      title: Keeping an exceptions log
+      icon: clipboard-list
+      prov: O
+      intro: "Record every gap you know about, and why. It shows that you are managing the gap, and it tells leaders where money or people are needed."
+      blocks:
+      - table:
+          caption: Columns for an exceptions log
+          cols: [Column, What to write]
+          rows:
+          - ["Reference", "A short ID, such as EX-001"]
+          - ["Asset or area", "The asset identifier or the team"]
+          - ["Requirement not met", "For example, named owner or quality plan"]
+          - ["Reason", "Resource, legal, technical, disputed ownership or other"]
+          - ["Effect", "What could go wrong, in one sentence"]
+          - ["Risk register reference", "The matching entry, if the risk is above your tolerance"]
+          - ["Accepted by", "The role that accepted the gap, and the date"]
+          - ["Review date", "No more than 12 months ahead"]
+          - ["What would close it", "The decision, money or skill needed"]
+      reqs: []
+      refs: [{doc: RB-ORANGE}]
+    - id: lc-value
+      title: Using gaps and links to make the case
+      icon: trending-up
+      prov: O
+      intro: "Weaknesses are evidence. A clear link from an asset to a service, a priority and an old system makes a stronger case for money than a list of good news."
+      blocks:
+      - steps:
+        - "For each critical asset, write down the services, priorities and organisations that depend on it."
+        - "Note the system that holds it, and whether that system is still supported."
+        - "Add what the gap costs now: staff time, delays, rework or decisions made on poor data. Say how you worked it out."
+        - "Put the assets with the most dependants and the weakest systems first."
+        - "Take the top three to your investment or spending process, with the exceptions log as evidence."
+      reqs: []
+      refs: [{doc: RB-GREEN}, {doc: RB-LEGACY, a: know-the-full-extent-of-your-systems-and-infrastructure}]
+  - name: Reporting and support
+    icon: send
+    sections:
+    - id: lc-reporting
+      title: Reusing what your catalogue already holds
+      icon: refresh-cw
+      prov: O
+      intro: "Do not type the same facts twice. Treat your catalogue or register as the source, and the return as a copy taken on a date."
+      blocks:
+      - steps:
+        - "Match your catalogue fields to the return once, and keep the mapping."
+        - "Mark critical data assets in the catalogue with a tag, so you can filter them."
+        - "Export the tagged records and paste them into the return."
+        - "Fill the remaining gaps in the catalogue first, then export again."
+        - "Keep the export and its date. Next time, report what changed."
+      - note: "If two sources disagree, correct the source, not the return."
+      reqs: [DAM-R02, DAM-R03]
+      refs: [{doc: SRC-DAM, a: identifying-and-reporting-data-assets}, {doc: SRC-MD, a: where-to-record-and-store-your-metadata}]
+    - id: lc-engage
+      title: Clinics and shared materials
+      icon: handshake
+      prov: O
+      intro: "Coordinators asked for practical help such as clinics to continue. These need little time to run."
+      blocks:
+      - bullets:
+        - "Run a 30-minute drop-in every two weeks. Ask people to bring one asset and leave with one completed record."
+        - "Keep a list of questions and answers from each session. Publish it where the next person will look."
+        - "When you share a slide or an email that worked, add three lines: who it was for, what you wanted, and what happened."
+        - "Remove names and sensitive details before sharing with other organisations."
+      reqs: []
+      refs: [{doc: RB-DMCOMM}]
+  - name: New services and change
+    icon: construction
+    sections:
+    - id: lc-rule
+      title: Who owns data you receive, change or pass on
+      icon: arrow-right-left
+      prov: O
+      intro: "The ownership model says that an organisation receiving data owns its own copy, and the sender still owns the original. This table applies that to common cases."
+      blocks:
+      - table:
+          caption: Who owns what in a new or changing service
+          cols: [What happens, Who owns it, Also do this]
+          rows:
+          - ["You receive data and store it unchanged", "You own your copy. The sender owns the original.", "Record where it came from and the terms of use."]
+          - ["You combine it or add to it", "You own the new data set.", "Agree with each source owner how access is managed."]
+          - ["You use it for a new purpose", "Your copy's owner decides, within the law and the agreement.", "Check that the new purpose is allowed before you start."]
+          - ["You pass it on", "The next organisation owns the copy it receives.", "Check that you may pass it on, and send the metadata with it."]
+          - ["The team that will run the service does not exist yet", "The programme's senior responsible owner names an interim owner.", "Set a handover date, and make acceptance by the permanent owner a condition of go-live."]
+          - ["A supplier holds or processes it for you", "You do. The supplier acts as custodian.", "Put the duties in the contract."]
+      - note: "Owning a copy is about accountability for managing it. It does not decide legal title or intellectual property. Take legal advice on those."
+      reqs: [DAM-R05]
+      refs: [{doc: SRC-OWN}, {doc: RB-SRO}, {doc: RB-ICODSA}]
+    - id: lc-trace
+      title: Tracing law to data and evidence
+      icon: scroll-text
+      prov: O
+      intro: "If a service exists because of a law or regulation, keep one line of sight from the legal text to the data you hold. It stops you collecting data you have no reason to hold, and gives assessors a clear answer."
+      blocks:
+      - table:
+          caption: One row for each obligation, with an invented example
+          cols: [Link in the chain, Question it answers, Example]
+          rows:
+          - ["Legal text", "Which section?", "Regulation 12(3)"]
+          - ["Obligation", "What must happen, in plain English?", "Suppliers report costs every quarter"]
+          - ["Data", "Which data proves it?", "Quarterly cost return"]
+          - ["Metadata", "How is it described and who owns it?", "Catalogue record, owner: head of reporting"]
+          - ["Control", "What keeps it right and lawful?", "Validation rule: total equals the sum of its lines"]
+          - ["Evidence", "How would you show it?", "Monthly validation report"]
+      reqs: []
+      refs: [{doc: RB-SVC}, {doc: RB-S46}]
+    - id: lc-model
+      title: Not copying the old system's structure
+      icon: git-branch
+      prov: O
+      intro: "Copying old fields and tables into a new system carries old problems with them. Start from what users and the law need."
+      blocks:
+      - steps:
+        - "List what the new service must record and decide, before opening the old schema."
+        - "Draw the main things involved, such as person, organisation, contract and payment, and how they connect."
+        - "Define each one once, in plain English, with an owner."
+        - "Compare the old fields with your model. Sort each into keep, change, combine or drop."
+        - "Ask for a reason to keep a field, not a reason to drop it. Check retention duties before dropping any data."
+        - "Test the mapping on real records early, including the messy ones."
+      reqs: []
+      refs: [{doc: RB-LEGACY}, {doc: RB-TECHDEBT}, {doc: RB-REFARCH}]
+    - id: lc-stack
+      title: Using DCAT with a subject standard
+      icon: layers
+      prov: O
+      intro: "The two kinds of standard do different jobs. DCAT describes the data set from the outside. A subject standard, such as the Open Contracting Data Standard (OCDS), sets the structure of the data inside. You often need both."
+      blocks:
+      - table:
+          caption: Which standard does which job, using contracting data as an example
+          cols: [Question, Standard, Example]
+          rows:
+          - ["What is this data set, who owns it and how do I get it?", "DCAT", "A catalogue record titled 'Contract awards 2026'"]
+          - ["What do the records inside mean?", "Subject standard (OCDS here)", "Buyer, tender, award and contract"]
+          - ["Which standard does the data follow?", "DCAT, using conformsTo", "conformsTo points to the OCDS version used"]
+          - ["Which codes and identifiers are used?", "Reference lists", "ISO 4217 currency codes"]
+      reqs: [DAM-R13]
+      refs: [{doc: RB-DCAT}, {doc: RB-OCDS}, {doc: SRC-MD, a: metadata-you-should-record}, {doc: RB-ISO4217}]
+    - id: lc-crosswalk
+      title: Matching DCAT to your catalogue product
+      icon: grid-3x3
+      prov: K
+      intro: "Some catalogue products use the open source Apache Atlas model, or one like it. This is a starting point from general knowledge, not a tested mapping. Product names and fields vary, so check yours against its own documentation."
+      blocks:
+      - table:
+          caption: Starting points for matching DCAT to an Atlas-style catalogue
+          cols: [DCAT, Atlas-style catalogue, Check]
+          rows:
+          - ["dcat:Dataset", "An entity based on the DataSet type", "One record for each data set, not for each table"]
+          - ["dcterms:title", "name", "Plain English, not the table name"]
+          - ["dcterms:description", "description", "Some products keep a separate user description"]
+          - ["dcterms:identifier", "qualifiedName, or a custom attribute", "qualifiedName often contains server details. Do not share it outside your organisation."]
+          - ["dcat:contactPoint", "owner or contacts", "Use a team mailbox"]
+          - ["dcat:theme", "Glossary term or classification", "Keep the vocabulary's own identifier"]
+          - ["dcterms:accessRights", "Custom attribute", "Rarely built in"]
+          - ["dcterms:conformsTo", "Custom attribute", "Rarely built in"]
+          - ["prov:wasDerivedFrom", "A process with inputs and outputs", "Export may flatten the lineage"]
+      - note: "Test it both ways. Export ten records as DCAT, import them again, and list what was lost."
+      reqs: [DAM-R16]
+      refs: [{doc: RB-DCAT}, {doc: RB-EGERIA}, {doc: RB-LOCKIN}]
+handoffs:
+  key: handoffs
+  title: Suppliers and handoffs
+  icon: hand-helping
+  lede: "How to stay accountable for critical data when a supplier does the work, and what to have ready for a service assessment."
+  brief:
+  - "You can outsource the work. You cannot outsource accountability for the data."
+  - "Each handoff needs a named giver, a named receiver and a check that it worked."
+  - "Give suppliers the supplier view below, so they know what is expected of them."
+  groups:
+  - name: Who is accountable
+    icon: users-round
+    sections:
+    - id: dh-raci-h
+      title: Who does what when a supplier is involved
+      icon: users-round
+      prov: O
+      intro: "The public body is accountable in every row. Copy this into your contract schedule and change it to fit."
+      blocks:
+      - table:
+          caption: Responsibilities when a supplier builds or runs the service
+          cols: [Task, Accountable, Does the work, Consulted, Told]
+          rows:
+          - ["Decide what the data is for", "Data owner", "Data owner", "Service owner, data protection officer", "Supplier"]
+          - ["Describe the asset in your catalogue", "Data owner", "Data steward", "Supplier", "Catalogue manager"]
+          - ["Provide a data dictionary and lineage", "Service owner", "Supplier", "Data steward", "Design authority"]
+          - ["Set quality rules and targets", "Data owner", "Data steward", "Supplier", "Users of the data"]
+          - ["Check quality and report results", "Data owner", "Supplier", "Data quality lead", "Service owner"]
+          - ["Fix quality problems in the system", "Service owner", "Supplier", "Data steward", "Data owner"]
+          - ["Approve access", "Data owner", "Data steward", "Security team", "Supplier"]
+          - ["Return or delete data at contract end", "Data owner", "Supplier", "Commercial lead", "Data protection officer"]
+      reqs: [DAM-R05]
+      refs: [{doc: SRC-OWN}, {doc: RB-MSC}, {doc: RB-DDATPB}]
+    - id: dh-points
+      title: Handoffs to agree before work starts
+      icon: arrow-right-left
+      prov: O
+      intro: "Put these in the plan and the contract. A handoff is complete only when the receiver has checked and accepted it."
+      blocks:
+      - table:
+          caption: Handoffs between a public body and its supplier
+          cols: [Handoff, From, To, Accepted when]
+          rows:
+          - ["Requirements and definitions", "Data owner", "Supplier", "The supplier can explain each critical data item back to you"]
+          - ["Data dictionary and mapping", "Supplier", "Data steward", "Every field has a meaning, a source and a rule"]
+          - ["Migrated data", "Supplier", "Data owner", "Counts and quality checks match the agreed limits"]
+          - ["Live running", "Programme", "Permanent service and data owners", "They have accepted in writing and the catalogue record names them"]
+          - ["Exit", "Supplier", "Public body or new supplier", "A full export has been loaded and checked somewhere else"]
+      reqs: []
+      refs: [{doc: RB-SOURCING}, {doc: RB-TCOP10, a: agreeing-and-exiting-supplier-contracts}]
+  - name: For suppliers
+    icon: handshake
+    sections:
+    - id: dh-supplier-h
+      title: What is expected of suppliers
+      icon: handshake
+      prov: O
+      intro: "Written for suppliers and other third parties. The policy places duties on the public body, not on you. The public body will need these things from you to meet them, and your contract is what binds you."
+      blocks:
+      - bullets:
+        - "Know which data in your service the customer has identified as critical. Ask if you have not been told."
+        - "Give the customer a data dictionary, and keep it up to date as the service changes."
+        - "Use the customer's definitions and identifiers. Raise a question before inventing new ones."
+        - "Run the agreed quality checks and share the results, including the failures."
+        - "Tell the customer before you change a structure, a meaning or a source."
+        - "Keep the data exportable in an open format, and prove it at least once a year."
+        - "Do not use the data for another purpose, including training AI models, unless the customer has agreed in writing."
+        - "Pass the same duties on to your subcontractors."
+      reqs: []
+      refs: [{doc: RB-DDATPB}, {doc: RB-PPN020}, {doc: RB-OPEN}]
+  - name: Evidence and planning
+    icon: clipboard-check
+    sections:
+    - id: dh-evidence-h
+      title: Data evidence for a service assessment
+      icon: clipboard-check
+      prov: O
+      intro: "Use this to check that you are ready. Assessors use the Service Standard, and some organisations run their own version, so confirm yours first. No single item here is a pass mark."
+      blocks:
+      - table:
+          caption: Evidence about data to have ready at each assessment
+          cols: [Evidence, Alpha, Beta, Live]
+          rows:
+          - ["Critical data assets listed, each with an owner", "Draft list", "Agreed and catalogued", "Reviewed in the last 12 months"]
+          - ["Reason for each item of personal data", "First version", "Complete", "Checked after each change"]
+          - ["Data protection impact assessment", "Started", "Approved", "Up to date"]
+          - ["Data model and definitions", "Outline", "Complete, with a dictionary", "Changes recorded"]
+          - ["Standards used, and why", "Chosen", "In use", "Exceptions explained"]
+          - ["Quality rules and results", "Main risks known", "Rules running", "Trend and actions"]
+          - ["Sharing agreements and legal basis", "Needs identified", "Signed before sharing starts", "Reviewed"]
+          - ["Supplier duties and exit", "In the requirements", "In the contract", "Export tested"]
+      - note: "The stage by stage guide to gates and what reviewers look for is on the Delivery and change page."
+        link: {url: "change.html#assessments", text: "Stages, gates and assessments"}
+      reqs: []
+      refs: [{doc: RB-SVCASSESS}, {doc: RB-SVC}]
+    - id: T-DH-5
+      title: Implementation workbook
+      icon: clipboard-list
+      prov: O
+      intro: "Five sheets for running this work. Copy the columns into the tool your team already uses. Do not start a second tracker if your programme has one."
+      blocks:
+      - table:
+          caption: Sheets and columns
+          cols: [Sheet, Columns]
+          rows:
+          - ["Actions", "ID; action; owner (role); due date; status; evidence it is done"]
+          - ["Risks", "ID; cause, event and effect; likelihood; impact; response; owner (role); review date"]
+          - ["Assumptions", "ID; assumption; what happens if it is wrong; how it will be checked; by when"]
+          - ["Issues", "ID; issue; asset affected; effect; owner (role); target date; status"]
+          - ["Dependencies", "ID; what is needed; from whom; by when; what stops without it; status"]
+      reqs: []
+      refs: [{doc: RB-ORANGE}, {doc: RB-GOVS002}]
+standards:
+  key: standards
+  title: Standards by step
+  icon: ruler
+  lede: "The standards, methods and rules that apply at each step of governance, cataloguing and quality, so you can look up only the ones you need now."
+  brief:
+  - "Start with the step you are on. You do not need every standard at once."
+  - "This page is drawn from the same list as the playbooks, so the two always agree."
+  - "Where a standard is required by law or policy, the source says so. This page does not add requirements."

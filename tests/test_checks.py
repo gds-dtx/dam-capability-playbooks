@@ -24,7 +24,7 @@ def fresh():
     tmp = Path(tempfile.mkdtemp(prefix='dcp-'))
     repo = tmp / 'repo'
     (repo / 'content').mkdir(parents=True)
-    for f in ('playbooks.yaml', 'frameworks.yaml', 'areas.yaml', 'capability-playbooks.yaml', 'procurement.yaml', 'source-anchors.json'):
+    for f in ('playbooks.yaml', 'frameworks.yaml', 'areas.yaml', 'capability-playbooks.yaml', 'procurement.yaml', 'after-identification.yaml', 'source-anchors.json'):
         shutil.copy(ROOT / 'content' / f, repo / 'content' / f)
     for f in ('README.md', 'LICENSE', 'CITATION.cff'):
         shutil.copy(ROOT / f, repo / f)
@@ -1067,6 +1067,23 @@ class Vaccination(unittest.TestCase):
         f = self.s / 'index.html'
         f.write_text(f.read_text(encoding='utf-8') + '<a href="https://cyberdudeuk.github.io/dam-policy-explorer/dqap.html">x</a>', encoding='utf-8')
         self.fails('c56_moved_standards_addresses')
+
+    # Defects D-088 and D-089: answers people were told exist, and whole words in short columns (C-57)
+    def test_c57_page_missing(self):
+        (self.s / 'lifecycle.html').unlink()
+        self.fails('c57_promised_addresses')
+
+    def test_c57_section_renamed(self):
+        edit(self.s / 'handoffs.html', 'id="dh-raci-h"', 'id="dh-raci"')
+        self.fails('c57_promised_addresses')
+
+    def test_c57_unknown_source_section(self):
+        edit(self.r / 'content' / 'after-identification.yaml', 'a: maintaining-your-metadata', 'a: no-such-section')
+        self.fails('c57_promised_addresses')
+
+    def test_c57_short_columns_split_words(self):
+        edit(self.s / 'assets' / 'style.css', 'table td.c-xs{overflow-wrap:break-word}', '')
+        self.fails('c57_promised_addresses')
 
     # Defect D-064: a step's columns overflowed a 320 px screen (C-52)
     def test_c52_uncapped_grid_minimum(self):

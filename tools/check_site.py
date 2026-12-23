@@ -1979,6 +1979,48 @@ def c56_moved_standards_addresses(site, repo, pages):
     return errs
 
 
+# D-088: addresses given to coordinators and a transformation programme on 19 November 2026
+PROMISED = {'lifecycle.html': ['lc-stages', 'lc-ask', 'lc-metadata', 'lc-fields', 'lc-talk', 'lc-patterns', 'lc-find', 'lc-current', 'lc-means', 'lc-senior',
+                               'lc-ladder', 'lc-log', 'lc-value', 'lc-reporting', 'lc-engage', 'lc-rule', 'lc-trace', 'lc-model', 'lc-stack', 'lc-crosswalk'],
+            'handoffs.html': ['dh-evidence-h', 'T-DH-5', 'dh-raci-h', 'dh-supplier-h'], 'standards.html': [],
+            'research.html': ['roadmap'], 'sectors.html': ['SUP-JUS', 'SUP-SHR'], 'cataloguing.html': ['cat-designate'], 'quality.html': ['dq-define'],
+            'capabilities.html': ['SKILL-2', 'SUPP-2'], 'change.html': ['assessments'], 'tooling.html': [], 'bodies.html': [], 'whats-new.html': []}
+
+
+def c57_promised_addresses(site, repo, pages):
+    """Rule (defects D-088, D-089): every address people were told answers their question exists, its sources are known, and short table columns keep whole words."""
+    import json as _json
+    import yaml
+    errs = []
+    for name, ids in PROMISED.items():
+        f = site / name
+        if not f.exists():
+            errs.append(f'{name} is missing, and people were given its address')
+            continue
+        t = f.read_text(encoding='utf-8')
+        errs += [f'{name}#{i} is missing, and people were given its address' for i in ids if f'id="{i}"' not in t]
+    src = repo / 'content' / 'after-identification.yaml'
+    if not src.exists():
+        return errs + ['content/after-identification.yaml missing']
+    P = yaml.safe_load((repo / 'content' / 'playbooks.yaml').read_text(encoding='utf-8'))
+    F = yaml.safe_load((repo / 'content' / 'frameworks.yaml').read_text(encoding='utf-8'))
+    known = {x['id'] for x in P['sources'] + P.get('rulebook', []) + F.get('rulebook_more', [])}
+    anchors = _json.loads((repo / 'content' / 'source-anchors.json').read_text())['anchors']
+    A = yaml.safe_load(src.read_text(encoding='utf-8'))
+    for pg in ('lifecycle', 'handoffs'):
+        for x in (x for g in A[pg]['groups'] for x in g['sections']):
+            if not x['refs']:
+                errs.append(f'{x["id"]}: no source')
+            for r in x['refs']:
+                if r['doc'] not in known: errs.append(f'{x["id"]}: unknown source {r["doc"]}')
+                if r.get('a') and r['a'] not in anchors.get(r['doc'], []): errs.append(f'{x["id"]}: {r["doc"]}#{r["a"]} is not a recorded section')
+            for b in x['blocks']:
+                if 'table' in b and any(len(row) != len(b['table']['cols']) for row in b['table']['rows']): errs.append(f'{x["id"]}: a table row has the wrong number of cells')
+    if 'table td.c-xs{overflow-wrap:break-word}' not in (site / 'assets' / 'style.css').read_text(encoding='utf-8'):
+        errs.append('style.css: short table columns may split words')
+    return errs
+
+
 CHECKS = [c01_page_basics, c02_unique_ids, c03_links_resolve, c04_no_email, c05_no_external_assets, c06_dqap_expansion,
           c07_no_annex_a, c08_provenance_on_requirements, c09_no_decks_or_films, c10_tables, c11_machine_readable,
           c12_csp_clean, c13_accessible_graphics, c14_colophon_and_contact, c15_no_placeholders, c16_search_engines,
@@ -1987,7 +2029,7 @@ CHECKS = [c01_page_basics, c02_unique_ids, c03_links_resolve, c04_no_email, c05_
           c25_workflow_inventory, c26_commit_identity,
           c27_registers_in_repository, c28_open_data_catalogue, c29_limitations_referenced, c30_testing_pack,
           c31_navigation_aids, c32_mcp_server, c33_tooling_and_feedback, c34_sister_portals, c35_estate_compass, c36_have_your_say, c37_involvement_and_reuse,
-          c38_pilot_requirements, c39_backlog_18_22, c40_tooltips_and_standards, c41_knowledge_areas, c42_icons_resolve, c43_compass_name, c44_pathways, c45_capability_playbooks, c46_leader_route, c47_portals_in_sync, c48_procurement_and_learning, c49_tailoring_and_journeys, c50_stages_gates_assessments, c51_cross_references, c52_grids_fit_narrow_screens, c53_tool_homes, c54_templates_kit_published, c55_ai_guides_use_hub_addresses, c56_moved_standards_addresses]
+          c38_pilot_requirements, c39_backlog_18_22, c40_tooltips_and_standards, c41_knowledge_areas, c42_icons_resolve, c43_compass_name, c44_pathways, c45_capability_playbooks, c46_leader_route, c47_portals_in_sync, c48_procurement_and_learning, c49_tailoring_and_journeys, c50_stages_gates_assessments, c51_cross_references, c52_grids_fit_narrow_screens, c53_tool_homes, c54_templates_kit_published, c55_ai_guides_use_hub_addresses, c56_moved_standards_addresses, c57_promised_addresses]
 
 
 def run(site, repo, only=None, quiet=False):
