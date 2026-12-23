@@ -46,6 +46,7 @@ BREAKS = {
     'display': ('b11_display', "var d=document.getElementById('display-panel');if(d){d.replaceWith(d.cloneNode(true));}"),
     'finder': ('b12_sector_finder', "document.querySelectorAll('input[data-q]').forEach(function(x){x.replaceWith(x.cloneNode(true))});"),
     'navclip': ('b14_menus_usable', ""),
+    'navexpand': ('b14_menus_usable', ""),
     'damarole': ('b15_dama_role', "var x=document.getElementById('dama-role');if(x){x.replaceWith(x.cloneNode(true));}"),
     'tours': ('b16_tours_and_share', ""),
     'compasswheel': ('b17_compass', "var w=document.getElementById('wheel');if(w){w.replaceWith(w.cloneNode(true));}"),
@@ -60,6 +61,7 @@ BREAKS = {
 BREAK_CSS = {
     'tours': '.tour-box{display:none!important}',
     'navclip': '.gbar ul.top{overflow:hidden!important}',
+    'navexpand': '.gbar .more.open ul{display:flex!important}',
     'overflow': '.x{white-space:nowrap;font-size:20px}',
     'contrast': '.lowc{color:#cccccc!important}',
     'focusfill': '.break-focus [role="tabpanel"]:focus-visible,.break-focus .table-wrap:focus-visible{background:#ffdd00!important}',
@@ -536,6 +538,10 @@ def run(site, axe_path, brk=None, pages=None):
                         pg5.locator('#gbar li.more > button').click(timeout=2000)
                     btn.click(timeout=2000)
                     pg5.wait_for_timeout(150)
+                    # D-090: opening one group leaves the others closed, so its links stay on the screen
+                    shown = pg5.evaluate("Array.from(document.querySelectorAll('#gbar li.group')).filter(li => li.querySelector('ul').offsetHeight).length")
+                    if shown != 1:
+                        fail('b14_menus_usable', f'{w}px "{name}": {shown} groups are expanded, not 1')
                     hit = pg5.evaluate("""(gi) => { const li = document.querySelectorAll('#gbar li.group')[gi]; const a = li && li.querySelector('ul a');
                         if (!a) return 'no link'; const r = a.getBoundingClientRect(); if (!r.width || !r.height) return 'link has no size';
                         const e = document.elementFromPoint(r.x + Math.min(10, r.width / 2), r.y + r.height / 2);
